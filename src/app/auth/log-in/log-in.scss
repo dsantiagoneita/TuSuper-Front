@@ -1,79 +1,368 @@
-.login-card-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;      /* vertical */
-    height: 100vh; 
-    
-    // // flex-direction: column;
-    // padding: 20px;
+/* ═══════════════════════════════════════════════
+   Emerald Orbit — Tokens vía Stitch MCP
+   Design System ID: assets/1fc38e6085154bf489b2c83cff5015cf
+   ═══════════════════════════════════════════════ */
+
+/* Tokens primarios */
+$primary:           #0d631b;
+$primary-container: #2e7d32;
+$primary-fixed:     #a3f69c;
+$primary-fixed-dim: #88d982;
+$inverse-primary:   #88d982;
+
+/* Tokens de superficie */
+$surface:                    #f7f9ff;
+$surface-container-lowest:   #ffffff;
+$surface-container-low:      #f1f3f9;
+$surface-container:          #eceef4;
+$surface-tint:               #1b6d24;
+
+/* Tokens secundarios */
+$secondary:         #3c6842;
+$secondary-fixed:   #bdefbe;
+
+/* Tokens de texto */
+$on-surface:         #181c20;
+$on-surface-variant: #40493d;
+
+/* Tokens de borde */
+$outline:         #707a6c;
+$outline-variant: #bfcaba;
+
+/* — Aliases internos — */
+$green-600: $primary-container;
+$green-400: #43A047;
+$green-300: #66BB6A;
+
+/* ═══════════════════════════════════════════════
+   Fondo — blanco suave Antigravity-style
+   Las partículas del canvas flotan sobre este fondo.
+   Sin gradientes CSS: toda la animación está en el canvas.
+   ═══════════════════════════════════════════════ */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* #f7f9ff: blanco ligeramente frío — mismo tono base de antigravity.google */
+  background: $surface;
 }
 
-.modern-card {
-    width: 100%;
-    max-width: 450px;
-    border-radius: 28px;
-    /* Estilo Material 3 */
-    padding: 16px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(10px);
+/* ═══════════════════════════════════════════════
+   Canvas de partículas del cursor
+   ═══════════════════════════════════════════════ */
+.sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;  /* encima de los orbes, debajo del card */
 }
 
-.header-content {
-    margin-bottom: 24px;
-    text-align: center;
-    width: 100%;
+/* ═══════════════════════════════════════════════
+   Container — transparente para mostrar los orbes
+   ═══════════════════════════════════════════════ */
+.login-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: transparent;
+  padding: 24px;
+  font-family: 'Inter', sans-serif;
+  z-index: 2;
 }
 
-mat-card-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    color: #1a1c1e;
+/* ═══════════════════════════════════════════════
+   Card — Glassmorphism sobre fondo Antigravity
+   Ghost Border: outline_variant al 15% (Emerald Orbit spec)
+   Ambient Shadow: verde tintado difuso (sin negro puro)
+   ═══════════════════════════════════════════════ */
+.login-card {
+  width: 100%;
+  max-width: 960px;
+  min-height: 580px;
+  border-radius: 32px;   /* xl radius — Emerald Orbit spec */
+  overflow: hidden;
+  display: flex;
+  position: relative;
+
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(24px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.04);
+
+  /* Ghost Border — outline_variant al 15% opacity (Emerald Orbit: no solid lines) */
+  border: 1px solid rgba(191, 202, 186, 0.25);  /* $outline-variant × 0.25 */
+
+  /* Ambient Shadow — verde tintado difuso, sin negro */
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.90) inset,
+    0 24px 60px rgba(13, 99, 27, 0.12),
+    0 4px 24px rgba(13, 99, 27, 0.06);
 }
 
+/* ═══════════════════════════════════════════════
+   Left Panel — vidrio legible (Emerald Orbit: rgba(255,255,255,0.72))
+   ═══════════════════════════════════════════════ */
+.left-panel {
+  flex: 1;
+  padding: 48px 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 480px;
+
+  /* opacity 0.72 — valor exacto del design system */
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+  /* Ghost border: outline_variant × 15% */
+  border-right: 1px solid rgba(191, 202, 186, 0.20);
+}
+
+.brand-icon {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+h1.welcome-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: $on-surface;
+  margin: 0 0 4px;
+  letter-spacing: -0.5px;
+}
+
+.welcome-subtitle {
+  font-size: 0.95rem;
+  color: $on-surface-variant;
+  margin: 0 0 28px;
+}
+
+/* ═══════════════════════════════════════════════
+   Form
+   ═══════════════════════════════════════════════ */
 .login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.full-width {
-    width: 100%;
+.full-width { width: 100%; }
+
+/* ─── Material Form Field overrides ─── */
+::ng-deep .login-container .mat-mdc-form-field {
+  .mat-mdc-text-field-wrapper {
+    background-color: rgba(255, 255, 255, 0.55) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  &.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: $green-500 !important;
+      border-width: 2px !important;
+    }
+  }
+
+  .mat-mdc-input-element  { color: $on-surface !important; font-family: 'Inter', sans-serif !important; }
+  .mat-mdc-floating-label { color: $on-surface-variant !important; font-family: 'Inter', sans-serif !important; }
+  &.mat-focused .mat-mdc-floating-label { color: $green-600 !important; }
+
+  .mat-mdc-form-field-icon-suffix,
+  .mat-mdc-form-field-icon-prefix { color: $on-surface-variant !important; }
+
+  .mat-mdc-icon-button {
+    color: $on-surface-variant !important;
+    &:hover { color: $green-600 !important; }
+  }
 }
 
+/* ─── Form options ─── */
 .form-options {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 4px 0 12px;
+  font-size: 0.825rem;
+}
+
+::ng-deep .form-options .mat-mdc-checkbox {
+  .mdc-checkbox__background { border-color: $outline !important; }
+
+  &.mat-mdc-checkbox-checked .mdc-checkbox__background {
+    background-color: $green-600 !important;
+    border-color: $green-600 !important;
+  }
+
+  .mdc-label {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.825rem !important;
+    color: $on-surface-variant !important;
+  }
 }
 
 .forgot-password {
-    color: #005fb0;
-    text-decoration: none;
-    font-weight: 500;
+  color: $on-surface-variant;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.825rem;
+  transition: color 0.2s;
+  &:hover { color: $primary; }
 }
 
+/* ─── Login Button — $primary token (Emerald Orbit) ─── */
 .login-button {
-    height: 52px;
-    border-radius: 12px;
-    font-size: 1rem;
-    font-weight: 600;
-    margin-top: 10px;
+  height: 50px;
+  width: 100%;
+  border-radius: 28px !important;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  margin-top: 8px;
+  background: $primary !important;
+  color: #ffffff !important;
+  border: none !important;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 16px rgba(13, 99, 27, 0.38);
+
+  &:hover:not(:disabled) {
+    background: $primary-container !important;
+    box-shadow: 0 8px 28px rgba(13, 99, 27, 0.46);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(13, 99, 27, 0.28);
+  }
+
+  &:disabled {
+    background: $secondary-fixed !important;
+    color: rgba(60, 104, 66, 0.55) !important;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
 }
 
+/* ─── Divider ─── */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  color: $on-surface-variant;
+  font-size: 0.8rem;
+
+  &::before, &::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.1); }
+  span { padding: 0 16px; }
+}
+
+/* ─── Social Buttons ─── */
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.social-button {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
+
+  mat-icon { font-size: 20px; width: 20px; height: 20px; color: $on-surface; }
+
+  &:hover {
+    background: rgba(200, 230, 201, 0.65);
+    border-color: rgba(102, 187, 106, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.25);
+  }
+}
+
+/* ─── Card Footer ─── */
 .card-footer {
-    text-align: center;
-    padding: 24px;
-    font-size: 0.9rem;
-    color: #44474e;
-}
+  text-align: center;
+  padding: 8px 0 0;
+  font-size: 0.875rem;
+  color: $on-surface-variant;
 
-.card-footer a {
-    color: #005fb0;
+  a {
+    color: $green-600;
     text-decoration: none;
     font-weight: 600;
+    transition: color 0.2s;
+    &:hover { color: $green-400; }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Right Panel — imagen decorativa
+   ═══════════════════════════════════════════════ */
+.right-panel {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  margin: 12px;
+}
+
+.decorative-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+}
+
+/* ═══════════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .login-card {
+    flex-direction: column-reverse;
+    max-width: 100%;
+    min-height: auto;
+    border-radius: 20px;
+  }
+
+  .left-panel {
+    padding: 32px 24px 24px;
+    max-width: 100%;
+    border-right: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .right-panel {
+    max-width: 100%;
+    height: 200px;
+    margin: 8px;
+    border-radius: 16px;
+  }
+
+  h1.welcome-title { font-size: 1.5rem; }
 }
