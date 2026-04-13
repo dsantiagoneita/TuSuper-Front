@@ -4,35 +4,36 @@
    ═══════════════════════════════════════════════ */
 
 /* Tokens primarios */
-$primary:           #0d631b;
+$primary: #0d631b;
 $primary-container: #2e7d32;
-$primary-fixed:     #a3f69c;
+$primary-fixed: #a3f69c;
 $primary-fixed-dim: #88d982;
-$inverse-primary:   #88d982;
+$inverse-primary: #88d982;
 
 /* Tokens de superficie */
-$surface:                    #f7f9ff;
-$surface-container-lowest:   #ffffff;
-$surface-container-low:      #f1f3f9;
-$surface-container:          #eceef4;
-$surface-tint:               #1b6d24;
+$surface: #f7f9ff;
+$surface-container-lowest: #ffffff;
+$surface-container-low: #f1f3f9;
+$surface-container: #eceef4;
+$surface-tint: #1b6d24;
 
 /* Tokens secundarios */
-$secondary:         #3c6842;
-$secondary-fixed:   #bdefbe;
+$secondary: #3c6842;
+$secondary-fixed: #bdefbe;
 
 /* Tokens de texto */
-$on-surface:         #181c20;
+$on-surface: #181c20;
 $on-surface-variant: #40493d;
 
 /* Tokens de borde */
-$outline:         #707a6c;
+$outline: #707a6c;
 $outline-variant: #bfcaba;
 
 /* — Aliases internos — */
 $green-600: $primary-container;
 $green-400: #43A047;
 $green-300: #66BB6A;
+$green-500: #43A047;
 
 /* ═══════════════════════════════════════════════
    Fondo — blanco suave Antigravity-style
@@ -56,7 +57,8 @@ $green-300: #66BB6A;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;  /* encima de los orbes, debajo del card */
+  z-index: 1;
+  /* encima de los orbes, debajo del card */
 }
 
 /* ═══════════════════════════════════════════════
@@ -83,7 +85,8 @@ $green-300: #66BB6A;
   width: 100%;
   max-width: 960px;
   min-height: 580px;
-  border-radius: 32px;   /* xl radius — Emerald Orbit spec */
+  border-radius: 32px;
+  /* xl radius — Emerald Orbit spec */
   overflow: hidden;
   display: flex;
   position: relative;
@@ -93,7 +96,8 @@ $green-300: #66BB6A;
   -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.04);
 
   /* Ghost Border — outline_variant al 15% opacity (Emerald Orbit: no solid lines) */
-  border: 1px solid rgba(191, 202, 186, 0.25);  /* $outline-variant × 0.25 */
+  border: 1px solid rgba(191, 202, 186, 0.25);
+  /* $outline-variant × 0.25 */
 
   /* Ambient Shadow — verde tintado difuso, sin negro */
   box-shadow:
@@ -151,7 +155,9 @@ h1.welcome-title {
   gap: 4px;
 }
 
-.full-width { width: 100%; }
+.full-width {
+  width: 100%;
+}
 
 /* ─── Material Form Field overrides ─── */
 ::ng-deep .login-container .mat-mdc-form-field {
@@ -169,6 +175,7 @@ h1.welcome-title {
   }
 
   &.mat-focused {
+
     .mdc-notched-outline__leading,
     .mdc-notched-outline__notch,
     .mdc-notched-outline__trailing {
@@ -177,16 +184,31 @@ h1.welcome-title {
     }
   }
 
-  .mat-mdc-input-element  { color: $on-surface !important; font-family: 'Inter', sans-serif !important; }
-  .mat-mdc-floating-label { color: $on-surface-variant !important; font-family: 'Inter', sans-serif !important; }
-  &.mat-focused .mat-mdc-floating-label { color: $green-600 !important; }
+  .mat-mdc-input-element {
+    color: $on-surface !important;
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  .mat-mdc-floating-label {
+    color: $on-surface-variant !important;
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  &.mat-focused .mat-mdc-floating-label {
+    color: $green-600 !important;
+  }
 
   .mat-mdc-form-field-icon-suffix,
-  .mat-mdc-form-field-icon-prefix { color: $on-surface-variant !important; }
+  .mat-mdc-form-field-icon-prefix {
+    color: $on-surface-variant !important;
+  }
 
   .mat-mdc-icon-button {
     color: $on-surface-variant !important;
-    &:hover { color: $green-600 !important; }
+
+    &:hover {
+      color: $green-600 !important;
+    }
   }
 }
 
@@ -200,7 +222,9 @@ h1.welcome-title {
 }
 
 ::ng-deep .form-options .mat-mdc-checkbox {
-  .mdc-checkbox__background { border-color: $outline !important; }
+  .mdc-checkbox__background {
+    border-color: $outline !important;
+  }
 
   &.mat-mdc-checkbox-checked .mdc-checkbox__background {
     background-color: $green-600 !important;
@@ -220,7 +244,10 @@ h1.welcome-title {
   font-weight: 500;
   font-size: 0.825rem;
   transition: color 0.2s;
-  &:hover { color: $primary; }
+
+  &:hover {
+    color: $primary;
+  }
 }
 
 /* ─── Login Button — $primary token (Emerald Orbit) ─── */
@@ -267,8 +294,17 @@ h1.welcome-title {
   color: $on-surface-variant;
   font-size: 0.8rem;
 
-  &::before, &::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.1); }
-  span { padding: 0 16px; }
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  span {
+    padding: 0 16px;
+  }
 }
 
 /* ─── Social Buttons ─── */
@@ -293,7 +329,12 @@ h1.welcome-title {
   -webkit-backdrop-filter: blur(10px);
   transition: all 0.25s ease;
 
-  mat-icon { font-size: 20px; width: 20px; height: 20px; color: $on-surface; }
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: $on-surface;
+  }
 
   &:hover {
     background: rgba(200, 230, 201, 0.65);
@@ -315,7 +356,10 @@ h1.welcome-title {
     text-decoration: none;
     font-weight: 600;
     transition: color 0.2s;
-    &:hover { color: $green-400; }
+
+    &:hover {
+      color: $green-400;
+    }
   }
 }
 
@@ -364,5 +408,7 @@ h1.welcome-title {
     border-radius: 16px;
   }
 
-  h1.welcome-title { font-size: 1.5rem; }
+  h1.welcome-title {
+    font-size: 1.5rem;
+  }
 }
